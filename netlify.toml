@@ -1,9 +1,9 @@
-# Netlify Configuration for efraterbaik (Catatan Keuangan)
+# Netlify Configuration for efraterbaik (Catatan Keuangan - Vite + React)
 # Pushes to GitHub will automatically trigger build & deployment on Netlify
 
 [build]
-  # For static deployment of index.html
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
 
 # SPA / Clean routing redirects
 [[redirects]]

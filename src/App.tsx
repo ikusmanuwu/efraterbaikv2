@@ -1571,11 +1571,14 @@ export default function App() {
                   </div>
                   <div>
                     <div className="font-semibold text-gray-900">
-                      File <code>netlify.toml</code> sudah dibuat di repository
+                      Isi Build settings di Netlify sesuai aplikasi ini
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      File ini memberi tahu Netlify cara menyajikan website kamu dengan konfigurasi publish direktori yang tepat.
-                    </p>
+                    <div className="text-xs text-gray-600 mt-1 space-y-0.5">
+                      <div>• <b>Branch to deploy:</b> <code>main</code></div>
+                      <div>• <b>Base directory:</b> <i>(kosongkan)</i></div>
+                      <div>• <b>Build command:</b> <code>npm run build</code> (atau <code>bun run build</code>)</div>
+                      <div>• <b>Publish directory:</b> <code>dist</code></div>
+                    </div>
                   </div>
                 </div>
 
@@ -1585,10 +1588,10 @@ export default function App() {
                   </div>
                   <div>
                     <div className="font-semibold text-gray-900">
-                      File <code>index.html</code> mandiri (standalone) dengan fitur Periode sudah siap
+                      File <code>netlify.toml</code> sudah disesuaikan ke <code>dist</code>
                     </div>
                     <p className="text-xs text-gray-500 mt-0.5">
-                      Tersedia file <code>standalone_index.html</code> yang memuat seluruh fitur periode siklus gajian ini dalam satu file HTML tanpa build tool rumit.
+                      File <code>netlify.toml</code> di project ini sudah memakai <code>command = "npm run build"</code> dan <code>publish = "dist"</code> agar build Vite/React otomatis jalan di Netlify.
                     </p>
                   </div>
                 </div>
@@ -1601,7 +1604,7 @@ export default function App() {
                     <div className="font-semibold text-gray-900">Jalankan Git Commit &amp; Push</div>
                     <div className="bg-slate-900 text-emerald-400 p-2.5 rounded-lg font-mono text-xs mt-1.5 overflow-x-auto">
                       git add .<br />
-                      git commit -m "feat: update periode gajian &amp; cashflow"<br />
+                      git commit -m "feat: update dashboard dan periode gajian"<br />
                       git push origin main
                     </div>
                   </div>
@@ -1619,7 +1622,7 @@ export default function App() {
                     <b>Pesan commit mengandung <code>[skip ci]</code>:</b> Commit awal repo <code>efraterbaik</code> memakai <code>[skip ci]</code>, yang membuat Netlify melewati build otomatis. Pastikan commit baru tidak memakai <code>[skip ci]</code>.
                   </li>
                   <li>
-                    <b>Site Netlify masih terhubung ke repo/branch lama:</b> Buka <i>Netlify → Site configuration → Build &amp; deploy → Continuous deployment → Repository</i>, pastikan terhubung ke <b><code>ikusmanuwu/efraterbaik</code></b> branch <b><code>main</code></b>.
+                    <b>Publish directory salah (<code>.</code> vs <code>dist</code>):</b> Untuk project React/Vite ini, <b>Publish directory</b> harus <code>dist</code>. Jika masih <code>.</code>, deploy bisa gagal atau menayangkan file mentah.
                   </li>
                   <li>
                     <b>Belum di-push ke GitHub:</b> Pastikan setelah <code>git commit</code>, kamu juga menjalankan <code>git push origin main</code> (atau cek halaman GitHub untuk memastikan commit terbaru sudah muncul).
@@ -1632,7 +1635,7 @@ export default function App() {
                 <button
                   onClick={() =>
                     copyToClipboard(
-                      `[build]\n  publish = "."\n\n[[redirects]]\n  from = "/*"\n  to = "/index.html"\n  status = 200`,
+                      `[build]\n  command = "npm run build"\n  publish = "dist"\n\n[[redirects]]\n  from = "/*"\n  to = "/index.html"\n  status = 200`,
                       'netlify_toml'
                     )
                   }
